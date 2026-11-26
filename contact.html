@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact SOLIU AHMED OMOBOLAJI — Web Developer and Designer." />
+  <title>Contact | My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ==============================
+       HEADER / NAVIGATION BAR
+       ============================== -->
+  <header>
+    <nav>
+      <div class="nav-container">
+
+        <!-- LOGO — image is controlled in style.css
+             To update on ALL pages: open style.css, find .logo-img and change the url() -->
+        <a href="home.html" class="nav-logo">
+          <span class="logo-img"></span>
+          <span class="logo-name">SOLIU AHMED O.</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="skill.html">Skills</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==============================
+       CONTACT SECTION
+       ============================== -->
+  <main>
+    <section class="contact-section">
+      <div class="page-wrapper">
+
+        <!-- Section Heading -->
+        <h1 class="section-title">Contact Me</h1>
+        <hr class="divider" />
+        <p class="section-subtitle">
+          Have a project in mind or just want to say hello? Send me a message.
+        </p>
+
+        <!-- Two-column layout: form left, info right -->
+        <div class="contact-content">
+
+          <!-- Left: Contact Form -->
+          <div class="contact-form-wrapper">
+            <form class="contact-form" action="#" method="POST">
+
+              <!-- Name Field -->
+              <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Your full name"
+                  required
+                />
+              </div>
+
+              <!-- Email Field -->
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+
+              <!-- Subject Field -->
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  class="form-input"
+                  placeholder="What is this about?"
+                />
+              </div>
+
+              <!-- Message Field -->
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-input form-textarea"
+                  placeholder="Write your message here..."
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary contact-submit">
+                Send Message
+              </button>
+
+            </form>
+          </div>
+
+          <!-- Right: Contact Info -->
+          <div class="contact-info">
+
+            <h2 class="contact-info-title">Get In Touch</h2>
+            <p class="contact-info-desc">
+              I am open to freelance work, collaborations, or just a friendly chat.
+              Feel free to reach out through the form or via the details below.
+            </p>
+
+            <ul class="contact-details">
+              <li class="contact-detail-item">
+                <span class="detail-label">Email:</span>
+                <span>your@email.com</span>
+              </li>
+              <li class="contact-detail-item">
+                <span class="detail-label">Location:</span>
+                <span>Your Location</span>
+              </li>
+              <li class="contact-detail-item">
+                <span class="detail-label">GitHub:</span>
+                <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a>
+              </li>
+            </ul>
+
+          </div>
+
+        </div>
+        <!-- End Contact Content -->
+
+      </div>
+    </section>
+  </main>
+
+</body>
+
+</html>

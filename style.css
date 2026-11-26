@@ -1,0 +1,647 @@
+/* ===========================
+   CSS RESET
+   Remove browser default styles
+   =========================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   CSS VARIABLES
+   Central place for colors, fonts, spacing
+   =========================== */
+:root {
+  /* Colors */
+  --color-bg: #f9f9f7;          /* Off-white background */
+  --color-surface: #ffffff;     /* Card/nav background */
+  --color-text: #1a1a1a;        /* Primary dark text */
+  --color-muted: #6b7280;       /* Muted/secondary text */
+  --color-accent: #dc2626;      /* Red accent color */
+  --color-accent-hover: #b91c1c;/* Darker red on hover */
+  --color-border: #e5e7eb;      /* Light border color */
+
+  /* Typography */
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: 1.5rem;       /* 24px */
+  --font-size-2xl: 2rem;        /* 32px */
+  --font-size-3xl: 2.75rem;     /* 44px */
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Layout */
+  --max-width: 900px;
+  --nav-height: 64px;
+
+  /* Misc */
+  --border-radius: 8px;
+  --transition: 0.25s ease;
+}
+
+/* ===========================
+   BASE STYLES
+   Global defaults for all elements
+   =========================== */
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ===========================
+   LINKS
+   =========================== */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ===========================
+   NAVIGATION BAR
+   Shared across all pages
+   =========================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+}
+
+.nav-container {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.nav-logo:hover {
+  color: var(--color-accent);
+}
+
+/* Name text beside the logo */
+.logo-name {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  transition: color var(--transition);
+}
+
+.nav-logo:hover .logo-name {
+  color: var(--color-accent);
+}
+
+/* =============================================
+   LOGO IMAGE — CONTROLLED FROM HERE
+   To change the logo on ALL pages at once,
+   replace 'img.jpg' below with your new filename.
+   Example: url('IMG_3027.JPG') or url('mylogo.png')
+   ============================================= */
+.logo-img {
+  display: inline-block;
+  height: 40px;                      /* Height of logo */
+  width: 40px;                       /* Width of logo  */
+  min-width: 40px;                   /* Prevents collapsing */
+  background-image: url('img.jpg'); /* ← CHANGE THIS ONE LINE ONLY */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 50%;                /* Makes logo circular */
+  overflow: hidden;
+}
+
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: var(--space-md);
+}
+
+.nav-links a {
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--space-xs) 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ===========================
+   PAGE WRAPPER
+   Centers content on every page
+   =========================== */
+.page-wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* ===========================
+   SECTION HEADINGS
+   Reusable heading style
+   =========================== */
+.section-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-muted);
+  margin-bottom: var(--space-lg);
+}
+
+/* ===========================
+   DIVIDER LINE
+   A subtle horizontal line
+   =========================== */
+.divider {
+  width: 48px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border: none;
+  margin: var(--space-xs) 0 var(--space-lg) 0;
+}
+
+/* ===========================
+   BUTTON STYLES
+   =========================== */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border: 2px solid var(--color-accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+/* ===========================
+   HERO SECTION
+   Home page only
+   =========================== */
+.hero {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center content horizontally */
+  text-align: center;      /* Center all text */
+  position: relative;      /* Needed for the overlay */
+
+  /* ---- BACKGROUND IMAGE ----
+     Replace with your actual image filename.
+     Example: url('images/hero-bg.jpg')
+  ----------------------------- */
+  background-image: url('434.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ---- BACKGROUND BLUR + DARK OVERLAY ----
+   backdrop-filter blurs the background image.
+   Increase blur(Xpx) value for more blur.
+   Change rgba last value (0.45) for darkness.
+------------------------------------------- */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45); /* Dark overlay */
+  backdrop-filter: blur(12px);           /* Background blur — increase value for more blur */
+  -webkit-backdrop-filter: blur(12px);   /* Safari support */
+  z-index: 0;
+}
+
+/* Keep hero text above the overlay */
+.hero .page-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+
+.hero-greeting {
+  font-size: var(--font-size-xl);        /* Increased from lg */
+  color: #ffffff;                        /* Bright white */
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-xs);
+}
+
+.hero-name {
+  font-size: 3.5rem;                     /* Increased — large and bold */
+  font-weight: 800;
+  color: #ffffff;                        /* Pure bright white */
+  letter-spacing: 1px;
+  line-height: 1.1;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5); /* Subtle shadow for depth */
+  margin-bottom: var(--space-xs);
+}
+
+.hero-role {
+  font-size: 1.75rem;                    /* Increased — clearly visible */
+  font-weight: 500;
+  color: #00d4ff;                        /* Bright cyan — pops on dark blue background */
+  letter-spacing: 0.03em;
+  margin-bottom: var(--space-sm);
+}
+
+.hero-description {
+  font-size: 1.05rem;                    /* Slightly larger than base */
+  color: rgba(255, 255, 255, 0.90);     /* Near-white — clearly readable */
+  max-width: 520px;
+  line-height: 1.8;
+  margin: 0 auto var(--space-lg) auto;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center; /* Center buttons horizontally */
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* ===========================
+   ABOUT SECTION
+   about.html only
+   =========================== */
+.about-section {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+}
+
+/* Two-column layout: text left, photo right */
+.about-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+/* Left column — bio text */
+.about-text {
+  flex: 1;
+}
+
+.about-bio {
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-base);
+}
+
+.about-bio strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Key details list */
+.about-details {
+  list-style: none;
+  margin: var(--space-md) 0 var(--space-lg) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.about-details li {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-right: 0.4rem;
+}
+
+/* Right column — photo */
+.about-photo {
+  flex-shrink: 0;
+  width: 260px;
+}
+
+/* Profile image placeholder
+   Replace 'your-photo.jpg' with your actual photo */
+.profile-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;        /* Crops image to fill the box */
+  border-radius: var(--border-radius);
+  border: 3px solid var(--color-border);
+  display: block;
+}
+
+/* ===========================
+   SKILLS SECTION
+   skill.html only
+   =========================== */
+.skills-section {
+  min-height: calc(100vh - var(--nav-height));
+}
+
+/* Skill groups stacked vertically */
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Each group: title + tags */
+.skill-group {
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-md);
+}
+
+.skill-group-title {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-sm);
+}
+
+/* Row of skill badge tags */
+.skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Individual skill tag/badge */
+.skill-tag {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;   /* Fully rounded pill shape */
+}
+
+/* ===========================
+   PORTFOLIO SECTION
+   portfolio.html only
+   =========================== */
+.portfolio-section {
+  min-height: calc(100vh - var(--nav-height));
+}
+
+/* Grid of project cards — 2 columns */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Single project card */
+.project-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+/* Project image container */
+.project-img-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background-color: var(--color-border); /* Fallback if image missing */
+}
+
+/* Project image — fills the wrapper */
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text area below image */
+.project-info {
+  padding: var(--space-md);
+}
+
+/* Category label above the project title */
+.project-category {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  margin-bottom: 0.3rem;
+}
+
+.project-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.project-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+  line-height: 1.6;
+}
+
+/* Reuses .skill-tag from skills section */
+.project-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: var(--space-sm);
+}
+
+.project-btn {
+  font-size: var(--font-size-sm);
+  padding: 0.5rem 1.2rem;
+}
+
+/* ===========================
+   CONTACT SECTION
+   contact.html only
+   =========================== */
+.contact-section {
+  min-height: calc(100vh - var(--nav-height));
+}
+
+/* Two-column layout: form left, info right */
+.contact-content {
+  display: flex;
+  gap: var(--space-xl);
+  align-items: flex-start;
+}
+
+/* Left: form takes up more space */
+.contact-form-wrapper {
+  flex: 1.5;
+}
+
+/* Right: info column */
+.contact-info {
+  flex: 1;
+}
+
+/* Each form field group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* Label above each input */
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Input and textarea shared style */
+.form-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+/* Focused input gets accent border */
+.form-input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Textarea specific */
+.form-textarea {
+  resize: vertical;    /* Only allows vertical resize */
+  min-height: 130px;
+}
+
+/* Submit button — full width */
+.contact-submit {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: var(--font-size-base);
+  border: none;
+  cursor: pointer;
+}
+
+/* Right side info title */
+.contact-info-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.contact-info-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+  line-height: 1.7;
+}
+
+/* Contact detail rows */
+.contact-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact-detail-item {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+}
+
+
+
